@@ -1,7 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import axiosClient from "@/utils/axios";
-import { getSocket } from "@/utils/socket";
 
 // 🧩 Types
 export interface Reply {
@@ -244,7 +243,7 @@ const postSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(addReply.fulfilled, (state, action) => {
+      .addCase(addReply.fulfilled, (state) => {
         state.loading = false;
         // Reply will be added via socket event
       })
@@ -256,7 +255,7 @@ const postSlice = createSlice({
       .addCase(upvotePost.pending, (state) => {
         state.loading = true;
       })
-      .addCase(upvotePost.fulfilled, (state, action) => {
+      .addCase(upvotePost.fulfilled, (state) => {
         state.loading = false;
         // Vote will be updated via socket event
       })

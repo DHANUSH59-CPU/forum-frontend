@@ -3,7 +3,7 @@ import { PostForm } from "@/components/post-form"
 import { PostList } from "@/components/post-list"
 import { useAppDispatch, useAppSelector } from "@/store/appStore"
 import { fetchPosts, addNewPost, addReplyToPost, updatePostVotes } from "@/store/postSlice"
-import { initializeSocket, getSocket } from "@/utils/socket"
+import { initializeSocket } from "@/utils/socket"
 import { type Post, type Reply } from "@/store/postSlice"
 
 export default function Posts() {
